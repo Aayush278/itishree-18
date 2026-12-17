@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Make a Wish — For Itishree</title>
+    <meta
+      name="description"
+      content="Happy Birthday, Itishree — fireworks finale."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="finale-page">
+    <canvas id="finale-ambient-canvas" aria-hidden="true"></canvas>
+    <canvas id="finale-fireworks-canvas" aria-hidden="true"></canvas>
+
+    <main class="finale-main">
+      <section class="finale-card" aria-label="Birthday wish finale">
+        <p class="eyebrow">Make a Wish &middot; Itishree</p>
+        <h1 class="finale-title" id="finale-title">Your wish is safe in the stars</h1>
+        <p class="finale-subtitle" id="finale-subtitle">
+          May everything you quietly wished for find its way to you this year, Itishree. Happy Birthday once more.
+        </p>
+
+        <div class="finale-actions">
+          <button type="button" class="btn-primary" id="finale-salvo-btn">
+            Launch grand salvo
+          </button>
+          <button type="button" class="btn-ghost" id="finale-music-btn" aria-pressed="true">
+            Music: On
+          </button>
+          <button type="button" class="btn-ghost" id="finale-sound-btn" aria-pressed="true">
+            Fireworks SFX: On
+          </button>
+          <a href="index.html#scene-wish" class="btn-ghost btn-subtle" id="finale-back-btn">
+            &larr; Back to memory box
+          </a>
+        </div>
+
+        <p class="finale-hint" id="finale-hint">
+          Tap anywhere in the night sky to launch a firework.
+        </p>
+      </section>
+    </main>
+
+    <button type="button" class="sound-unlock-banner hidden" id="sound-unlock-banner">
+      Tap anywhere to resume music &amp; firework sounds &#9834;
+    </button>
+
+    <script src="data.js"></script>
+    <script src="finale.js"></script>
+  </body>
+</html>

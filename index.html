@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>For Itishree — A Little Universe of Memories</title>
+  <meta name="description" content="A birthday experience made for Itishree — a little universe of memories.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="is-preloading">
+  <!-- Stickman Giving Lily Bouquet Preloader -->
+  <div class="preloader" id="preloader" aria-label="Receiving lilies for Itishree">
+    <canvas id="preloader-canvas" aria-hidden="true"></canvas>
+    <div class="preloader-content">
+      <div class="lily-offer-stage">
+        <div class="lily-aura" aria-hidden="true"></div>
+
+        <!-- Cute Stickman Character Offering the Bouquet -->
+        <svg class="stickman-svg" viewBox="0 0 420 310" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <ellipse cx="206" cy="284" rx="146" ry="10" fill="rgba(6,14,13,0.45)"></ellipse>
+
+          <g class="stickman-figure">
+            <!-- Tiny heart / sparkle above stickman -->
+            <path class="stickman-heart"
+              d="M154 54C154 49 160 46 164 50C168 46 174 49 174 54C174 61 164 67 164 67C164 67 154 61 154 54Z"
+              fill="#e4c586"></path>
+
+            <!-- Legs -->
+            <path class="stickman-leg-back" d="M124 206L104 274" stroke="#faf6ee" stroke-width="5.5"
+              stroke-linecap="round"></path>
+            <path class="stickman-leg-front" d="M124 206L146 274" stroke="#faf6ee" stroke-width="5.5"
+              stroke-linecap="round"></path>
+
+            <!-- Shy back arm -->
+            <path d="M124 136Q92 162 103 190" stroke="#faf6ee" stroke-width="5.5" stroke-linecap="round"></path>
+
+            <!-- Torso -->
+            <path d="M122 118Q127 164 124 206" stroke="#faf6ee" stroke-width="5.8" stroke-linecap="round"></path>
+
+            <!-- Head -->
+            <circle cx="122" cy="92" r="24" fill="rgba(250, 246, 238, 0.08)" stroke="#faf6ee" stroke-width="5"></circle>
+
+            <!-- Expressive Eyes & Blush -->
+            <g class="stickman-eyes">
+              <circle cx="117" cy="90" r="2.6" fill="#faf6ee"></circle>
+              <circle cx="131" cy="90" r="2.6" fill="#faf6ee"></circle>
+            </g>
+            <ellipse cx="112" cy="97" rx="4" ry="2.2" fill="rgba(235, 165, 155, 0.55)"></ellipse>
+            <ellipse cx="135" cy="97" rx="4" ry="2.2" fill="rgba(235, 165, 155, 0.55)"></ellipse>
+            <path d="M118 100Q125 107 132 100" stroke="#f4deb2" stroke-width="2.6" stroke-linecap="round"></path>
+
+            <!-- Outstretched Arm Giving the Bouquet Forward -->
+            <g class="stickman-offer-arm">
+              <path d="M125 138Q184 156 262 186" stroke="#faf6ee" stroke-width="5.8" stroke-linecap="round"></path>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Real PhotoRoom Lily Bouquet Held Out Toward the Screen -->
+        <button type="button" class="lily-bouquet-offer" id="lily-bouquet-offer"
+          aria-label="Take the bouquet of white lilies">
+          <img src="lily-bouquet.png" alt="A bouquet of white lilies wrapped in violet ribbon" class="lily-photo">
+          <span class="stickman-grip" aria-hidden="true"></span>
+          <span class="lily-glint glint-1" aria-hidden="true">✦</span>
+          <span class="lily-glint glint-2" aria-hidden="true">✦</span>
+          <span class="lily-glint glint-3" aria-hidden="true">✿</span>
+        </button>
+      </div>
+
+      <p class="preloader-whisper" id="preloader-whisper">
+        For you, Itishree — handpicked white lilies first.
+      </p>
+
+      <button type="button" class="lily-accept-btn" id="accept-lily-btn">
+        Take the lilies &amp; enter ♪
+      </button>
+
+      <div class="preloader-meter" aria-hidden="true">
+        <span class="preloader-meter-fill" id="preloader-meter-fill"></span>
+      </div>
+      <span class="preloader-status" id="preloader-status">Bringing these to you</span>
+    </div>
+    <button type="button" class="preloader-skip" id="preloader-skip">
+      Enter
+    </button>
+  </div>
+
+  <!-- Top subtle progress hairline -->
+  <div class="top-progress" aria-hidden="true">
+    <div class="top-progress-bar" id="top-progress-bar"></div>
+  </div>
+
+  <!-- Global Fireworks Canvas (visible across Scene 01, Scene 04 letter, and Scene 05 wish) -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Editorial Top Navigation Bar -->
+  <header class="site-topbar">
+    <nav class="topbar-inner" aria-label="Primary sections">
+      <a href="#scene-celebration" class="topbar-brand" aria-label="For Itishree Home">
+        <span class="brand-main">FOR</span>
+        <span class="brand-sub">ITISHREE</span>
+      </a>
+
+      <div class="topbar-group topbar-right">
+        <a href="#scene-letter">Letter</a>
+        <a href="#scene-wish" class="topbar-cta">Make a Wish</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Persistent subtle scene progress indicator -->
+  <nav class="scene-nav" aria-label="Story chapters">
+    <a href="#scene-celebration" class="scene-dot active" data-scene="scene-celebration">
+      <span class="dot-marker"></span>
+      <span class="dot-label">01 · Celebration</span>
+    </a>
+    <a href="#scene-universe" class="scene-dot" data-scene="scene-universe">
+      <span class="dot-marker"></span>
+      <span class="dot-label">02 · Her Universe</span>
+    </a>
+    <a href="#scene-special" class="scene-dot" data-scene="scene-special">
+      <span class="dot-marker"></span>
+      <span class="dot-label">03 · What Makes You</span>
+    </a>
+    <a href="#scene-letter" class="scene-dot" data-scene="scene-letter">
+      <span class="dot-marker"></span>
+      <span class="dot-label">04 · A Letter</span>
+    </a>
+    <a href="#scene-wish" class="scene-dot" data-scene="scene-wish">
+      <span class="dot-marker"></span>
+      <span class="dot-label">05 · Make a Wish</span>
+    </a>
+  </nav>
+
+  <!-- Persistent Floating Music Player (starts ONLY on click) -->
+  <aside class="music-player" id="music-player" aria-label="Background music player">
+    <button type="button" class="music-toggle" id="music-toggle" aria-label="Play background music"
+      aria-pressed="false">
+      <span class="music-icon-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M8 5.14v14l11-7-11-7z"></path>
+        </svg>
+      </span>
+      <span class="music-icon-pause" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+        </svg>
+      </span>
+    </button>
+
+    <div class="music-meta">
+      <span class="music-title" id="music-title">Pal Pal Dil Ke Paas</span>
+      <span class="music-status" id="music-status">Press play to listen</span>
+    </div>
+
+    <div class="music-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </aside>
+
+  <!-- Main Editorial Experience -->
+  <main id="experience">
+    <!-- ================================================================
+           SCENE 01: THE CELEBRATION (Deep Botanical Night Garden Hero)
+           ================================================================ -->
+    <section class="scene scene-celebration" id="scene-celebration" data-scene-index="1">
+      <!-- Ambient starlight canvas framed inside the hero sky -->
+      <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+      <div class="scene-inner celebration-inner">
+        <p class="intro-whisper" id="intro-whisper">Some days deserve a little more magic, Itishree...</p>
+
+        <div class="celebration-reveal" id="celebration-reveal">
+          <p class="eyebrow" id="celebration-eyebrow">.... .- .--. .--. -.-- / -... .. .-. - .... -.. .- -.-- / .. - ..
+            ... .... .-. . .</p>
+          <h1 class="hero-title" id="celebration-title">HAPPY BIRTHDAY, <em>ITISHREE!</em></h1>
+          <p class="hero-subtitle" id="celebration-subtitle">Three years of friendship, late-night calls past midnight,
+            handpicked garden flowers wrapped in tissue, Oreo Cornetto walks, and thirty unforgettable dates — all
+            gathered in one quiet little universe made just for you.</p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-ghost" id="hero-music-btn">
+              <span class="spark-dot"></span>
+              <span>Turn on music</span>
+            </button>
+
+            <button type="button" class="btn-ghost btn-subtle" id="replay-fireworks-btn">
+              <span>Replay fireworks</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- Editorial Marquee Ribbon with Scalloped Awning -->
+    <div class="editorial-marquee-wrap" aria-hidden="true">
+      <div class="editorial-marquee">
+        <div class="marquee-track">
+          <span>The Great Itishree</span>
+          <i class="rosette">✿</i>
+          <span>Happy Birthday, Itishree</span>
+          <i class="rosette">✿</i>
+          <span>A Little Universe of Memories</span>
+          <i class="rosette">✿</i>
+          <span>Moments Worth Keeping</span>
+          <i class="rosette">✿</i>
+          <span>The Great Itishree</span>
+          <i class="rosette">✿</i>
+          <span>Happy Birthday, Itishree</span>
+          <i class="rosette">✿</i>
+          <span>A Little Universe of Memories</span>
+          <i class="rosette">✿</i>
+          <span>Moments Worth Keeping</span>
+          <i class="rosette">✿</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+           SCENE 02: HER UNIVERSE (Warm Cream Editorial Polaroids)
+           ================================================================ -->
+    <section class="scene scene-universe surface-cream" id="scene-universe" data-scene-index="2">
+      <div class="container">
+        <header class="section-header-split reveal-on-scroll">
+          <div class="header-left">
+            <span class="section-tag">Scene 02 — Her Universe</span>
+            <h2 class="section-title">
+              The Birthday Girl <em>pretty as always </em>
+            </h2>
+          </div>
+        </header>
+
+        <div class="gallery-toolbar reveal-on-scroll">
+          <div class="filter-pills" id="gallery-filters" role="tablist" aria-label="Filter memories"></div>
+          <button type="button" class="toggle-all-btn" id="toggle-all-photos">
+            View full archive (50)
+          </button>
+        </div>
+
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+           SCENE 03: THINGS THAT MAKE HER SPECIAL (Pastel Sage Pinstripe)
+           ================================================================ -->
+    <section class="scene scene-special surface-sage scallop-top-cream" id="scene-special" data-scene-index="3">
+      <div class="container">
+        <header class="section-header-split reveal-on-scroll">
+          <div class="header-left">
+            <span class="section-tag">Scene 03 — Things That Make You, You</span>
+            <h2 class="section-title">
+              Six reasons to celebrate <em>every day</em>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Notice the small things that stay with everyone lucky enough to know you — the warmth, the humor, and the
+            quiet grace.
+          </p>
+        </header>
+
+        <div class="special-grid" id="special-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+           SCENE 04: A LETTER FOR YOU (Warm Cream Surface)
+           ================================================================ -->
+    <section class="scene scene-letter surface-cream scallop-top-sage" id="scene-letter" data-scene-index="4">
+      <div class="container letter-stage">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-tag">Scene 04 — A Letter For You</span>
+          <h2 class="section-title">Saved for <em>the end</em></h2>
+          <p class="section-lead" id="envelope-instruction">
+            Click the wax seal to unfold your birthday letter.
+          </p>
+        </header>
+
+        <div class="envelope-wrapper reveal-on-scroll" id="envelope-wrapper">
+          <div class="teddy-messenger" id="teddy-messenger">
+            <div class="teddy-bubble" id="teddy-bubble">
+              <span id="teddy-bubble-text">Here's a letter for you</span>
+              <span class="teddy-bubble-heart" aria-hidden="true">✦</span>
+            </div>
+
+            <svg class="teddy-svg" viewBox="0 0 210 230" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-label="Cute teddy bear holding a letter for Itishree">
+              <ellipse cx="105" cy="216" rx="64" ry="8" fill="rgba(25, 50, 47, 0.16)"></ellipse>
+
+              <g class="teddy-body-group">
+                <!-- Left & Right Ears -->
+                <circle cx="62" cy="54" r="20" fill="#c79464" stroke="#8e623a" stroke-width="2"></circle>
+                <circle cx="63" cy="55" r="11" fill="#f5e7d4"></circle>
+                <circle cx="148" cy="54" r="20" fill="#c79464" stroke="#8e623a" stroke-width="2"></circle>
+                <circle cx="147" cy="55" r="11" fill="#f5e7d4"></circle>
+
+                <!-- Torso -->
+                <ellipse cx="105" cy="160" rx="46" ry="50" fill="#cb9868" stroke="#8e623a" stroke-width="2"></ellipse>
+                <ellipse cx="105" cy="164" rx="28" ry="33" fill="#f5e7d4"></ellipse>
+
+                <!-- Cozy Feet -->
+                <ellipse cx="76" cy="204" rx="18" ry="13" transform="rotate(-14 76 204)" fill="#c08b5a" stroke="#8e623a"
+                  stroke-width="2"></ellipse>
+                <ellipse cx="75" cy="204" rx="9" ry="6.5" transform="rotate(-14 75 204)" fill="#f5e7d4"></ellipse>
+                <ellipse cx="134" cy="204" rx="18" ry="13" transform="rotate(14 134 204)" fill="#c08b5a"
+                  stroke="#8e623a" stroke-width="2"></ellipse>
+                <ellipse cx="135" cy="204" rx="9" ry="6.5" transform="rotate(14 135 204)" fill="#f5e7d4"></ellipse>
+
+                <!-- Left Paw -->
+                <ellipse cx="62" cy="152" rx="15" ry="12" transform="rotate(-24 62 152)" fill="#c79464" stroke="#8e623a"
+                  stroke-width="2"></ellipse>
+
+                <!-- Head -->
+                <ellipse cx="105" cy="86" rx="44" ry="38" fill="#d3a172" stroke="#8e623a" stroke-width="2"></ellipse>
+
+                <!-- Snout -->
+                <ellipse cx="105" cy="97" rx="19" ry="14" fill="#f7ebda"></ellipse>
+                <ellipse cx="105" cy="91" rx="6.5" ry="4.5" fill="#3b261c"></ellipse>
+                <path d="M105 95.5V101" stroke="#3b261c" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M97 101Q105 107 113 101" stroke="#3b261c" stroke-width="2" stroke-linecap="round"></path>
+
+                <!-- Shiny Eyes & Rosy Cheeks -->
+                <g class="teddy-eyes">
+                  <circle cx="86" cy="80" r="4.5" fill="#2a1b14"></circle>
+                  <circle cx="84.5" cy="78.5" r="1.4" fill="#ffffff"></circle>
+                  <circle cx="124" cy="80" r="4.5" fill="#2a1b14"></circle>
+                  <circle cx="122.5" cy="78.5" r="1.4" fill="#ffffff"></circle>
+                </g>
+                <ellipse cx="75" cy="91" rx="7" ry="4" fill="rgba(232, 146, 138, 0.5)"></ellipse>
+                <ellipse cx="135" cy="91" rx="7" ry="4" fill="rgba(232, 146, 138, 0.5)"></ellipse>
+
+                <!-- Forest Emerald Bow Tie -->
+                <path d="M90 123L105 129L90 135Z" fill="#19322f"></path>
+                <path d="M120 123L105 129L120 135Z" fill="#19322f"></path>
+                <circle cx="105" cy="129" r="4.5" fill="#e4c586" stroke="#19322f" stroke-width="1.2"></circle>
+
+                <!-- Right Offering Paw Extending Toward Envelope -->
+                <g class="teddy-offer-paw">
+                  <ellipse cx="154" cy="148" rx="18" ry="12" transform="rotate(-12 154 148)" fill="#d3a172"
+                    stroke="#8e623a" stroke-width="2"></ellipse>
+                  <circle cx="163" cy="147" r="5" fill="#f5e7d4"></circle>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false"
+            aria-label="Open birthday letter">
+            <div class="envelope-back"></div>
+
+            <article class="letter-card" id="letter-card" aria-hidden="true">
+              <div class="letter-paper">
+                <div class="letter-ornament" aria-hidden="true">✿</div>
+                <p class="letter-salutation" id="letter-salutation">Dear Itishree,</p>
+                <div class="letter-body" id="letter-body"></div>
+                <div class="letter-signoff">
+                  <p class="letter-closing" id="letter-closing">Always cheering for you,</p>
+                  <p class="letter-signature" id="letter-signature">Aayush</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+
+            <button type="button" class="wax-seal" id="wax-seal" aria-label="Break wax seal and open letter">
+              <span class="wax-seal-monogram">I</span>
+            </button>
+          </div>
+
+          <div class="letter-controls" id="letter-controls">
+            <button type="button" class="btn-ghost" id="close-letter-btn">
+              Fold letter back
+            </button>
+            <button type="button" class="btn-primary" id="finale-fireworks-btn">
+              Celebrate with fireworks
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+           SCENE 05: MAKE A WISH (Warm Cream Surface)
+           ================================================================ -->
+    <section class="scene scene-wish surface-cream section-divided" id="scene-wish" data-scene-index="5">
+      <div class="container wish-stage">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-tag">Scene 05 — Make a Wish</span>
+          <h2 class="section-title">Ask for anything <em>before you go</em></h2>
+          <p class="section-lead" id="wish-prompt">Tap each candle — or blow gently — to make your birthday wish.</p>
+        </header>
+
+        <div class="cake-stage reveal-on-scroll" id="cake-stage">
+          <div class="wish-halo" aria-hidden="true"></div>
+
+          <div class="cake-assembly" aria-label="Birthday cake with spiral candles">
+            <div class="candles-row" id="candles-row"></div>
+
+            <div class="cake-tier cake-tier-top">
+              <div class="cake-frosting-top"></div>
+              <div class="cake-drips" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="cake-sprinkles" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div class="cake-tier cake-tier-bottom">
+              <div class="cake-frosting-band"></div>
+              <div class="cake-ribbon" aria-hidden="true"></div>
+              <div class="cake-plaque">Itishree</div>
+            </div>
+
+            <div class="cake-stand" aria-hidden="true">
+              <div class="cake-plate"></div>
+              <div class="cake-pedestal"></div>
+              <div class="cake-base"></div>
+            </div>
+          </div>
+
+          <div class="wish-controls">
+            <button type="button" class="btn-primary" id="blow-candles-btn">
+              Blow out the candles
+            </button>
+            <button type="button" class="btn-ghost" id="mic-blow-btn">
+              Use microphone to blow
+            </button>
+            <button type="button" class="btn-ghost btn-subtle hidden" id="relight-candles-btn">
+              Relight candles
+            </button>
+          </div>
+
+          <p class="mic-status" id="mic-status" aria-live="polite"></p>
+
+          <div class="wish-outcome" id="wish-outcome" aria-live="polite">
+            <div class="wish-ornament" aria-hidden="true">✿ ✿ ✿</div>
+            <h3 class="wish-outcome-title" id="wish-outcome-title">Your wish is safe in the stars</h3>
+            <p class="wish-outcome-message" id="wish-outcome-message">May every quiet wish in your heart find its way to
+              you this year, Itishree. Happy Birthday once more.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+           EDITORIAL FOOTER (Café de Flora Striped Sage Footer)
+           ================================================================ -->
+    <footer class="editorial-footer surface-sage scallop-top-cream">
+      <div class="footer-crest-block">
+        <div class="footer-emblem">
+          <span class="emblem-top">FOR</span>
+          <span class="emblem-bottom">ITISHREE</span>
+        </div>
+        <p class="footer-italic">Merci, &amp; Happy Birthday</p>
+      </div>
+
+      <div class="container footer-columns">
+        <div class="footer-col">
+          <p class="footer-about">
+            A little universe of memories made with care — celebrating Itishree, her warmth, and every shared story
+            worth keeping.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-marquee" aria-hidden="true">
+        <div class="footer-marquee-track">
+          <span>For <em>Itishree</em></span>
+          <i class="rosette">✿</i>
+          <span>A Little <em>Universe</em></span>
+          <i class="rosette">✿</i>
+          <span>Happy <em>Birthday</em></span>
+          <i class="rosette">✿</i>
+          <span>For <em>Itishree</em></span>
+          <i class="rosette">✿</i>
+          <span>A Little <em>Universe</em></span>
+          <i class="rosette">✿</i>
+          <span>Happy <em>Birthday</em></span>
+          <i class="rosette">✿</i>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p id="footer-note">Made with care, just for Itishree</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Polaroid Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo viewer">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close memory">
+        ×
+      </button>
+
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous memory">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+
+      <div class="lightbox-frame">
+        <div class="lightbox-media-wrap" id="lightbox-media-wrap"></div>
+      </div>
+
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next memory">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Transition Veil to Finale Page -->
+  <div class="page-transition-veil" id="page-transition-veil" aria-hidden="true">
+    <p class="transition-veil-text">Sending your wish to the stars...</p>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
